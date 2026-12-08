@@ -1,0 +1,13 @@
+{
+  "name": "جَدول — CSV عربي بدون إنترنت",
+  "short_name": "جَدول",
+  "description": "افتح ملف CSV أو الصق بياناته، شوفها جدول عربي، وحوّلها JSON أو CSV بترميز صح. بدون إنترنت وبدون رفع ملفات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#8a4b1f",
+  "icons": [ { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" } ]
+}
