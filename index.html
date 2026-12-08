@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>جَدول — افتح ملفات CSV العربية وحوّلها لـJSON بدون إنترنت</title>
+  <meta name="description" content="افتح ملف CSV أو الصق بياناته، شوفها جدول عربي مرتب، وحوّلها JSON أو CSV بترميز صح. يعمل بدون إنترنت وبدون رفع أي ملف.">
+  <meta name="theme-color" content="#8a4b1f">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="jadwal.css">
+  <script src="nawa.js" defer></script>
+</head>
+<body>
+  <header class="k-top">
+    <div class="k-brand">
+      <svg class="k-logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+        <rect width="512" height="512" rx="112" fill="currentColor"/>
+        <rect x="96" y="112" width="320" height="288" rx="24" fill="#f5f1ea"/>
+        <g fill="currentColor">
+          <rect x="120" y="140" width="272" height="40" rx="10"/>
+          <rect x="120" y="200" width="128" height="24" rx="8" opacity=".55"/>
+          <rect x="264" y="200" width="128" height="24" rx="8" opacity=".55"/>
+          <rect x="120" y="240" width="128" height="24" rx="8" opacity=".35"/>
+          <rect x="264" y="240" width="128" height="24" rx="8" opacity=".35"/>
+        </g>
+      </svg>
+      <div class="k-brand-text">
+        <b>جَدول</b>
+        <small>CSV عربي بدون إنترنت</small>
+      </div>
+    </div>
+    <button class="j-icon" type="button" data-theme-toggle aria-pressed="false" aria-label="الوضع الليلي" title="المظهر">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"></use></svg>
+    </button>
+  </header>
+
+  <main class="k-main j-main">
+    <section class="j-panel">
+      <div class="j-row">
+        <label class="j-file">
+          <input type="file" id="file" accept=".csv,.txt,text/csv,text/plain" hidden>
+          <span class="k-secondary j-btn">اختر ملف CSV</span>
+        </label>
+        <span class="j-name" id="fileName">مفيش ملف</span>
+      </div>
+
+      <label class="j-label" for="paste">أو الصق البيانات هنا</label>
+      <textarea class="j-input j-textarea" id="paste" rows="6" placeholder="الاسم,المدينة,المبلغ" dir="auto"></textarea>
+
+      <div class="j-opts">
+        <div class="j-opt">
+          <label class="j-label" for="enc">الترميز</label>
+          <select class="j-input" id="enc">
+            <option value="auto">تلقائي (UTF-8)</option>
+            <option value="windows-1256">Windows-1256 (ملفات إكسل العربية)</option>
+          </select>
+        </div>
+        <div class="j-opt">
+          <label class="j-label" for="delim">الفاصل</label>
+          <select class="j-input" id="delim">
+            <option value="auto">تلقائي</option>
+            <option value=",">فاصلة</option>
+            <option value=";">فاصلة منقوطة</option>
+            <option value="\t">تاب</option>
+          </select>
+        </div>
+        <div class="j-opt j-check">
+          <label><input type="checkbox" id="header" checked> أول صف عناوين</label>
+        </div>
+      </div>
+
+      <p class="j-note" id="note" hidden></p>
+    </section>
+
+    <section class="j-result">
+      <div class="j-stats">
+        <div><b id="rows">—</b><span>صفوف</span></div>
+        <div><b id="cols">—</b><span>أعمدة</span></div>
+      </div>
+      <div class="j-actions">
+        <button class="k-primary" type="button" id="dlJson">تنزيل JSON</button>
+        <button class="k-secondary" type="button" id="dlCsv">تنزيل CSV</button>
+        <button class="k-ghost" type="button" id="copyJson">نسخ JSON</button>
+      </div>
+      <div class="j-table-wrap" id="tableWrap" hidden><table class="j-table" id="table"></table></div>
+      <p class="j-hint" id="hint">الملف بيتقرأ على جهازك بس. مفيش رفع لأي سيرفر ومفيش إنترنت مطلوب.</p>
+    </section>
+  </main>
+
+  <footer class="k-footer">جَدول — يعمل بدون إنترنت. مبني على Papa Parse (MIT).</footer>
+
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  </svg>
+
+  <script src="papaparse.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
