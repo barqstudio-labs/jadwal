@@ -54,11 +54,22 @@
     wrap.hidden = false;
   }
   var suspicious = false;
+  var csvAck = false;
   function colCount(rs) { return rs.length ? Math.max.apply(null, rs.map(function (r) { return r.length; })) : 0; }
+  function delimsOutsideQuotes(line) {
+    var inQ = false, n = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      if (ch === '"') inQ = !inQ;
+      else if (!inQ && (ch === ',' || ch === ';' || ch === '\t')) n++;
+    }
+    return n;
+  }
   function setText(text) {
     rows = text.trim() ? parse(text) : [];
     var first = (text.split(/\r?\n/)[0] || '');
-    suspicious = rows.length > 0 && colCount(rows) === 1 && /[;,\t]/.test(first);
+    csvAck = false;
+    suspicious = rows.length > 0 && colCount(rows) === 1 && delimsOutsideQuotes(first) > 0;
     render();
     if (suspicious) showNote('البيانات اتقرأت كعمود واحد. الفاصل غالبًا مختلف — جرّب تختار الفاصل يدويًا.');
   }
@@ -116,7 +127,11 @@
   });
   $('dlCsv').addEventListener('click', function () {
     if (!rows.length) { showNote('مفيش بيانات تتنزّل.'); return; }
-    if (suspicious) { showNote('الفاصل مش متأكد منه، والملف ممكن يطلع تالف. اختار الفاصل الصح الأول.'); return; }
+    if (suspicious && !csvAck) {
+      csvAck = true;
+      showNote('الفاصل مش متأكد منه، والملف ممكن يطلع تالف. لو متأكد إن الملف عمود واحد، اضغط «تنزيل CSV» تاني.');
+      return;
+    }
     var d = $('delim').value;
     var delim = d === 'auto' ? ',' : (d === '\\t' ? '\t' : d);
     download('jadwal.csv', Papa.unparse(rows, { delimiter: delim }), 'text/csv;charset=utf-8');
