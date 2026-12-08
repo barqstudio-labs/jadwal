@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="جَدول">
+  <rect width="512" height="512" rx="112" fill="#8a4b1f"/>
+  <rect x="96" y="112" width="320" height="288" rx="24" fill="#f5f1ea"/>
+  <g fill="#8a4b1f">
+    <rect x="120" y="140" width="272" height="40" rx="10"/>
+    <rect x="120" y="200" width="128" height="24" rx="8" opacity=".55"/>
+    <rect x="264" y="200" width="128" height="24" rx="8" opacity=".55"/>
+    <rect x="120" y="240" width="128" height="24" rx="8" opacity=".35"/>
+    <rect x="264" y="240" width="128" height="24" rx="8" opacity=".35"/>
+  </g>
+</svg>
