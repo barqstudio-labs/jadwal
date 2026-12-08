@@ -31,7 +31,12 @@
     $('rows').textContent = rows.length ? AR(body.length) : '—';
     $('cols').textContent = cols ? AR(cols) : '—';
     var wrap = $('tableWrap');
-    if (!rows.length) { wrap.hidden = true; return; }
+    if (!rows.length) {
+      wrap.hidden = true;
+      $('hint').textContent = 'مفيش صفوف في الملف. اتأكد إن الملف فيه بيانات، أو جرّب فاصل تاني.';
+      return;
+    }
+    $('hint').textContent = 'الملف بيتقرأ على جهازك بس. مفيش رفع لأي سيرفر ومفيش إنترنت مطلوب.';
     var t = $('table');
     t.textContent = '';
     if (header) {
@@ -48,7 +53,15 @@
     t.appendChild(tb);
     wrap.hidden = false;
   }
-  function setText(text) { rows = text.trim() ? parse(text) : []; render(); }
+  var suspicious = false;
+  function colCount(rs) { return rs.length ? Math.max.apply(null, rs.map(function (r) { return r.length; })) : 0; }
+  function setText(text) {
+    rows = text.trim() ? parse(text) : [];
+    var first = (text.split(/\r?\n/)[0] || '');
+    suspicious = rows.length > 0 && colCount(rows) === 1 && /[;,\t]/.test(first);
+    render();
+    if (suspicious) showNote('البيانات اتقرأت كعمود واحد. الفاصل غالبًا مختلف — جرّب تختار الفاصل يدويًا.');
+  }
   $('file').addEventListener('change', function () {
     var f = this.files && this.files[0];
     if (!f) return;
@@ -64,7 +77,11 @@
     clearTimeout(timer);
     timer = setTimeout(function () { setText(v); }, 200);
   });
-  $('delim').addEventListener('change', function () { setText($('paste').value); });
+  $('delim').addEventListener('change', function () {
+    if ($('paste').value.trim()) { setText($('paste').value); return; }
+    if (lastBuffer) { showNote(''); setText(decode(lastBuffer)); return; }
+    setText('');
+  });
   $('enc').addEventListener('change', function () {
     if (lastBuffer) { showNote(''); setText(decode(lastBuffer)); }
   });
@@ -72,9 +89,18 @@
   function objects() {
     if (!rows.length) return [];
     var header = $('header').checked;
-    if (!header) return rows.map(function (r, i) { var o = {}; r.forEach(function (c, j) { o['عمود' + (j + 1)] = c; }); o._row = i + 1; return o; });
-    var keys = rows[0].map(function (k, j) { return String(k || '').trim() || ('عمود' + (j + 1)); });
-    return rows.slice(1).map(function (r) { var o = {}; keys.forEach(function (k, j) { o[k] = r[j] != null ? r[j] : ''; }); return o; });
+    var cols = colCount(rows);
+    var body = header ? rows.slice(1) : rows;
+    var keys = [];
+    for (var j = 0; j < cols; j++) {
+      var k = header && rows[0][j] != null ? String(rows[0][j]).trim() : '';
+      keys.push(k || ('عمود' + (j + 1)));
+    }
+    return body.map(function (r) {
+      var o = {};
+      keys.forEach(function (key, idx) { o[key] = r[idx] != null ? r[idx] : ''; });
+      return o;
+    });
   }
   function download(name, text, type) {
     var a = document.createElement('a');
@@ -90,6 +116,7 @@
   });
   $('dlCsv').addEventListener('click', function () {
     if (!rows.length) { showNote('مفيش بيانات تتنزّل.'); return; }
+    if (suspicious) { showNote('الفاصل مش متأكد منه، والملف ممكن يطلع تالف. اختار الفاصل الصح الأول.'); return; }
     var d = $('delim').value;
     var delim = d === 'auto' ? ',' : (d === '\\t' ? '\t' : d);
     download('jadwal.csv', Papa.unparse(rows, { delimiter: delim }), 'text/csv;charset=utf-8');
