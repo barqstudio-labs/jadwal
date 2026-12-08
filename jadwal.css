@@ -1,0 +1,41 @@
+:root { --a-h: 28; --a-c: 0.14; --a-l: 0.35; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: var(--f-ui); -webkit-font-smoothing: antialiased; }
+.k-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px clamp(12px, 4vw, 28px); background: color-mix(in oklab, var(--bg) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.k-brand { display: flex; align-items: center; gap: 10px; }
+.k-logo { width: 40px; height: 40px; border-radius: 12px; color: var(--accent); flex: none; }
+.k-brand-text { display: flex; flex-direction: column; line-height: 1.45; }
+.k-brand-text b { font-size: 19px; font-weight: 600; }
+.k-brand-text small { color: var(--ink-soft, #6c6459); font-size: 12px; }
+.j-icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.j-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.k-main { flex: 1 0 auto; width: 100%; max-width: 1100px; margin: 0 auto; padding: clamp(14px, 3vw, 26px) clamp(12px, 3vw, 24px) 40px; }
+.j-main { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .j-main { grid-template-columns: 1fr; } }
+.j-panel, .j-result { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.j-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.j-btn { display: inline-flex; align-items: center; min-height: 42px; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+.k-secondary, .k-primary, .k-ghost { font: inherit; border-radius: 999px; padding: 10px 16px; cursor: pointer; border: 1px solid transparent; min-height: 42px; }
+.k-primary { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.k-secondary { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
+.k-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.j-name { font-size: 12.5px; color: var(--ink-soft, #6c6459); }
+.j-label { font-size: 12.5px; color: var(--ink-soft, #6c6459); display: block; margin: 6px 0 5px; }
+.j-input { font: inherit; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); min-height: 42px; }
+.j-textarea { resize: vertical; line-height: 1.7; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+.j-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+@media (max-width: 560px) { .j-opts { grid-template-columns: 1fr; } }
+.j-check { display: flex; align-items: flex-end; font-size: 13.5px; padding-bottom: 8px; }
+.j-note { margin: 12px 0 0; font-size: 12.5px; color: #a33; }
+.j-stats { display: flex; gap: 10px; margin-bottom: 12px; }
+.j-stats > div { flex: 1 1 0; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; text-align: center; }
+.j-stats b { display: block; font-size: 20px; font-weight: 600; }
+.j-stats span { font-size: 12px; color: var(--ink-soft, #6c6459); }
+.j-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.j-table-wrap { overflow: auto; max-height: 60vh; border: 1px solid var(--line); border-radius: 12px; }
+.j-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.j-table th, .j-table td { border-bottom: 1px solid var(--line); border-inline-end: 1px solid var(--line); padding: 7px 10px; text-align: start; white-space: nowrap; }
+.j-table th { background: var(--bg); font-weight: 600; position: sticky; top: 0; }
+.j-hint { color: var(--ink-soft, #6c6459); font-size: 12.5px; margin: 12px 0 0; line-height: 1.7; }
+.k-footer { margin-top: auto; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; text-align: center; color: var(--ink-soft, #6c6459); font-size: 12.5px; padding: 18px 12px 28px; }
+@media (max-width: 560px) { .k-brand-text small { display: none; } }
