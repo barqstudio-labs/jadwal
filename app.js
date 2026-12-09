@@ -88,6 +88,7 @@
     render();
     if (suspicious) showNote('البيانات اتقرأت كعمود واحد. الفاصل غالبًا مختلف — جرّب تختار الفاصل يدويًا.');
   }
+  $('fileBtn').addEventListener('click', function () { $('file').click(); });
   $('file').addEventListener('change', function () {
     var f = this.files && this.files[0];
     if (!f) return;
