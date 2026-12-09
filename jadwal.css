@@ -1,4 +1,4 @@
-:root { --a-h: 28; --a-c: 0.14; --a-l: 0.35; }
+:root { --a-h: 36; --a-c: 0.14; --a-l: 0.35; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: var(--f-ui); -webkit-font-smoothing: antialiased; }
 .k-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px clamp(12px, 4vw, 28px); background: color-mix(in oklab, var(--bg) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
