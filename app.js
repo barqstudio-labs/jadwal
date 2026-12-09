@@ -36,12 +36,15 @@
     var header = $('header').checked;
     var body = rows.slice(header ? 1 : 0);
     var cols = rows.length ? Math.max.apply(null, rows.map(function (r) { return r.length; })) : 0;
-    $('rows').textContent = rows.length ? AR(body.length) : '—';
-    $('cols').textContent = cols ? AR(cols) : '—';
-    if (rows.length) {
-      document.querySelector('#rows + span').textContent = pluralForm(body.length, { one: 'صف', two: 'صفّان', few: 'صفوف', many: 'صفًا' });
-      document.querySelector('#cols + span').textContent = pluralForm(cols, { one: 'عمود', two: 'عمودان', few: 'أعمدة', many: 'عمودًا' });
+    function stat(id, n, forms) {
+      var b = $(id), sp = document.querySelector('#' + id + ' + span');
+      if (!n) { b.textContent = '—'; sp.textContent = forms.few; return; }
+      if (n === 2) { b.textContent = forms.two; sp.textContent = ''; return; }
+      b.textContent = AR(n);
+      sp.textContent = pluralForm(n, forms);
     }
+    stat('rows', rows.length ? body.length : 0, { one: 'صف', two: 'صفّان', few: 'صفوف', many: 'صفًا' });
+    stat('cols', cols, { one: 'عمود', two: 'عمودان', few: 'أعمدة', many: 'عمودًا' });
     var wrap = $('tableWrap');
     if (!rows.length) {
       wrap.hidden = true;
