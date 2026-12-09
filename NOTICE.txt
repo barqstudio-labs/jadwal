@@ -13,3 +13,5 @@
 - منطق التطبيق في app.js جديد: قراءة ملف أو لصق بيانات، اختيار الترميز (UTF-8 / Windows-1256) والفاصل، عرض جدول، وتنزيل JSON أو CSV أو نسخ JSON.
 - إضافة PWA: manifest.webmanifest، icon.svg، وعامل خدمة sw.js بكاش jadwal-*.
 - كل الحقوق محفوظة لأصحابها. كود الواجهة © جَدول contributors.
+
+خط الواجهة: Readex Pro — SIL Open Font License 1.1 (انظر OFL-ReadexPro.txt).
