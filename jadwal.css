@@ -45,11 +45,10 @@ body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; bac
 @media (max-width: 560px) { .k-brand-text small { display: none; } }
 
 /* ---------- تشريح الغلاف (مواصفة ٩ ديسمبر) ---------- */
-/* المحور ١ — h-compact: ٥٢px · عنوان ١٧ · مربع ٣٢ */
-.k-top { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+/* المحور ١ — h-compact ٥٢px: القيمة في التوكن، مش تجاوز */
+:root { --header-h: 52px; }
+.k-top { min-height: var(--header-h); padding-top: 4px; padding-bottom: 4px; }
 .k-top .k-brand-text b, .k-top .brand-name { font-size: 17px; }
 .k-top .k-mark, .k-top .brand-mark { width: 32px; height: 32px; }
-/* المحور ٢ — زاوية الكارت ١٢px (صفوف وقوائم) */
-.card { border-radius: var(--r-md); }
-/* المحور ٣ — حشو الكارت ١٦px */
-.card { padding: var(--s-4); }
+/* المحور ٢ — زاوية الكارت ١٢px (صفوف وقوائم) + المحور ٣ — حشو ١٦px */
+.j-panel, .j-result { border-radius: var(--r-md); padding: var(--s-4); }
