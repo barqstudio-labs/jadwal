@@ -43,3 +43,13 @@ body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; bac
 .j-hint { color: var(--ink-2); font-size: 12.5px; margin: 12px 0 0; line-height: 1.7; }
 .k-footer { margin-top: auto; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; text-align: center; color: var(--ink-2); font-size: 12.5px; padding: 18px 12px 28px; }
 @media (max-width: 560px) { .k-brand-text small { display: none; } }
+
+/* ---------- تشريح الغلاف (مواصفة ٩ ديسمبر) ---------- */
+/* المحور ١ — h-compact: ٥٢px · عنوان ١٧ · مربع ٣٢ */
+.k-top { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+.k-top .k-brand-text b, .k-top .brand-name { font-size: 17px; }
+.k-top .k-mark, .k-top .brand-mark { width: 32px; height: 32px; }
+/* المحور ٢ — زاوية الكارت ١٢px (صفوف وقوائم) */
+.card { border-radius: var(--r-md); }
+/* المحور ٣ — حشو الكارت ١٦px */
+.card { padding: var(--s-4); }
