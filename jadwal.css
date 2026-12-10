@@ -55,3 +55,5 @@ body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; bac
 
 /* تصحيح: شعار التطبيقات k-* عنصر <svg class="k-logo"> مش .brand-mark */
 .k-top .k-logo, .k-brand svg, .k-top .k-brand svg { width: 32px; height: 32px; }
+/* المحور ١ — h-compact: الهيدر ٥٢ بلا سطر وصف؛ الوصف ينزل تحت الهيدر في جسم الصفحة */
+.k-main > .k-sub { display: block; margin: 0 2px 10px; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
